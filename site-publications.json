@@ -1,29 +1,85 @@
-
 {
   "documents": [
     {
-      "title": "Chapitre 4 — Séries dans un espace normé",
-      "category": "Cours",
-      "date": "2026-12-16",
-      "path": "MP-2025-2026/Cours/Chap 4 Séries dans un espace normé.pdf"
-    },
-    {
-      "title": "Chapitre 5 — Familles sommables",
-      "category": "Cours",
-      "date": "2026-12-16",
-      "path": "MP-2025-2026/Cours/Chap 5 Familles sommables MP.pdf"
-    },
-    {
       "title": "DS1 — Structures algébriques et polynômes",
       "category": "DS",
-      "date": "2026-12-16",
+      "date": "2026-12-10",
+      "year": "2026-2027",
+      "section": "MP",
       "path": "MP-2026-2027/DS/DS1.pdf"
     },
     {
       "title": "Correction du DS1 — Structures algébriques",
       "category": "DS",
-      "date": "2026-12-16",
-      "path": "MP-2026-2027/DS/DS1 corr.pdf"
+      "date": "2026-12-12",
+      "year": "2026-2027",
+      "section": "MP",
+      "path": "MP-2026-2027/DS/DS1 cor.pdf"
+    },
+    {
+      "title": "TD4 — Séries numériques et critères de convergence",
+      "category": "TD",
+      "date": "2026-12-08",
+      "year": "2026-2027",
+      "section": "MP",
+      "path": "MP-2026-2027/TD/TD4 séries numériques.pdf"
+    },
+    {
+      "title": "Cours — Espaces préhilbertiens réels",
+      "category": "Cours",
+      "date": "2026-12-05",
+      "year": "2026-2027",
+      "section": "MPSI",
+      "path": "MPSI-2026-2027/Cours/Cours préhilbertiens.pdf"
+    },
+    {
+      "title": "DM2 corrigé — Équations différentielles linéaires",
+      "category": "DM",
+      "date": "2026-12-03",
+      "year": "2026-2027",
+      "section": "PCSI",
+      "path": "PCSI-2026-2027/DM/DM2 corrigé.pdf"
+    },
+    {
+      "title": "Colle n°5 — Réduction des endomorphismes",
+      "category": "Colles",
+      "date": "2026-12-01",
+      "year": "2025-2026",
+      "section": "MP",
+      "path": "MP-2025-2026/Colles/Colle 5 réduction.pdf"
+    },
+    {
+      "title": "Correction Colle n°5 — Réduction",
+      "category": "Colles",
+      "date": "2026-12-02",
+      "year": "2025-2026",
+      "section": "MP",
+      "path": "MP-2025-2026/Colles/Colle 5corr.pdf"
+    },
+    {
+      "title": "Annale CNC 2024 — Épreuve de Mathématiques I",
+      "category": "CNC",
+      "date": "2026-11-25",
+      "year": "2024-2025",
+      "section": "MP",
+      "path": "MP-2024-2025/CNC/CNC 2024 Maths 1.pdf"
+    },
+    {
+      "title": "Correction CNC 2024 — Mathématiques I",
+      "category": "CNC",
+      "date": "2026-11-27",
+      "year": "2024-2025",
+      "section": "MP",
+      "path": "MP-2024-2025/CNC/Correction CNC 2024 Maths 1.pdf"
+    },
+    {
+      "title": "Fiche Soutien — Nombres complexes et trigonométrie",
+      "category": "Soutien",
+      "date": "2026-11-20",
+      "year": "2026-2027",
+      "section": "Lycée",
+      "level": "2ème année Bac Sciences Mathématiques",
+      "path": "Lycee/2SM/Soutien complexes.pdf"
     }
   ]
 }
