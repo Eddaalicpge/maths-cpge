@@ -2,18 +2,28 @@
 {
   "documents": [
     {
+      "title": "Chapitre 4 — Séries dans un espace normé",
+      "category": "Cours",
+      "date": "2026-12-16",
+      "path": "MP-2025-2026/Cours/Chap 4 Séries dans un espace normé.pdf"
+    },
+    {
+      "title": "Chapitre 5 — Familles sommables",
+      "category": "Cours",
+      "date": "2026-12-16",
+      "path": "MP-2025-2026/Cours/Chap 5 Familles sommables MP.pdf"
+    },
+    {
       "title": "DS1 — Structures algébriques et polynômes",
       "category": "DS",
       "date": "2026-12-16",
-      "path": "MP-2026-2027/DS/DS1.pdf",
-      "url": "URL_DIRECTE_DU_PDF"
+      "path": "MP-2026-2027/DS/DS1.pdf"
     },
     {
       "title": "Correction du DS1 — Structures algébriques",
       "category": "DS",
       "date": "2026-12-16",
-      "path": "MP-2026-2027/DS/DS1 corr.pdf",
-      "url": "URL_DIRECTE_DE_LA_CORRECTION"
+      "path": "MP-2026-2027/DS/DS1 corr.pdf"
     }
   ]
 }
