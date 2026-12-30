@@ -1,0 +1,94 @@
+name: Build publications stats
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate site-publications.json
+        shell: python3
+        run: |
+          import json, os, re, subprocess, unicodedata
+
+          def norm(s):
+              s = unicodedata.normalize("NFD", s or "")
+              s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+              return s.lower()
+
+          def is_correction(text):
+              t = norm(text)
+              return bool(
+                  re.search(r"(?:^|[^a-z0-9])corr(?:e|ection(?:s)?|ige(?:e|s)?)?(?=$|[^a-z0-9])", t)
+                  or re.search(r"[0-9]+corr(?:e|ection)?(?=$|[._\-\/\s])", t)
+              )
+
+          def detect_category(path):
+              if is_correction(path):
+                  return "Correction"
+              t = " " + norm(path) + " "
+              rules = [
+                  ("Contrôle", r"\bcontroles?\b"),
+                  ("QCM", r"\bqcms?\b"),
+                  ("DS", r"\bds[0-9_-]*\b"),
+                  ("DM", r"\bdm[0-9_-]*\b"),
+                  ("DL", r"\bdl[0-9_-]*\b"),
+                  ("TD", r"\btd[0-9_-]*\b"),
+                  ("Cours", r"\bcours\b"),
+                  ("Fiche", r"\bfiches?\b"),
+                  ("Résumé", r"\bresumes?\b"),
+                  ("Colle", r"\bcolles?\b"),
+                  ("Soutien", r"\bsoutien\b"),
+                  ("Révision", r"\brevisions?\b"),
+              ]
+              for label, pat in rules:
+                  if re.search(pat, t):
+                      return label
+              return None
+
+          docs = []
+          for root, _, files in os.walk("."):
+              norm_root = root.replace("\\", "/")
+              if "/.git" in norm_root or norm_root.startswith("./.git"):
+                  continue
+              for fn in sorted(files):
+                  if not fn.lower().endswith(".pdf"):
+                      continue
+                  rel = os.path.normpath(os.path.join(root, fn)).lstrip("./").replace("\\", "/")
+                  cat = detect_category(rel)
+                  if not cat:
+                      continue
+                  date_str = subprocess.check_output(
+                      ["git", "log", "-1", "--format=%cs", "--", rel],
+                      text=True
+                  ).strip()
+                  title = os.path.splitext(fn)[0].replace("_", " ").replace("-", " ").strip()
+                  docs.append({
+                      "title": title,
+                      "category": cat,
+                      "path": rel,
+                      "date": date_str
+                  })
+
+          docs.sort(key=lambda d: (d["date"], d["path"]), reverse=True)
+          with open("site-publications.json", "w", encoding="utf-8") as f:
+              json.dump({"documents": docs}, f, ensure_ascii=False, indent=2)
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site-publications.json
+          git diff --staged --quiet || git commit -m "chore: update site-publications.json"
+          git push
